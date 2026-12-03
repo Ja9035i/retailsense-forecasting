@@ -15,5 +15,6 @@ pip install -r requirements.txt
 pip install -e . --no-deps
 python -m retailsense.data.prepare   # data/raw/*.csv -> data/processed/*.parquet
 python -m retailsense.features.build  # -> data/processed/features.parquet
+python -m retailsense.models.baselines  # -> reports/baselines.md
 pytest
 ```

@@ -11,7 +11,7 @@ Working agreement: after every task, explain what / why / how / interview points
 ### ✅ Checkpoint 1 — rebuild from scratch works; leakage tests pass; review EDA and features
 
 ## Phase 2: Forecasting
-- [ ] **Task 4** — Baselines + rolling-origin evaluation harness (RMSLE / MAE / WAPE)
+- [x] **Task 4** — Baselines + rolling-origin evaluation harness (RMSLE / MAE / WAPE)
 - [ ] **Task 5** — LightGBM global model + MLflow tracking
 - [ ] **Task 6** — Model comparison table (adds ETS + tuned LightGBM)
 - [ ] **Task 7** — Prediction ranges (P10 / P50 / P90) + coverage check

@@ -103,7 +103,7 @@ raw CSVs ─► Parquet ─► validation/EDA ─► leak-safe features ─► b
 - [ ] Human review of the EDA findings and feature list
 
 ### Phase 2: Forecasting
-- [ ] Task 4: Baselines and the evaluation harness
+- [x] Task 4: Baselines and the evaluation harness
 - [ ] Task 5: LightGBM global model with MLflow tracking
 - [ ] Task 6: Model comparison table
 - [ ] Task 7: Prediction ranges (quantiles) with a coverage check
@@ -210,6 +210,7 @@ Decisions; metrics RMSLE / MAE / WAPE overall and per family; results saved to `
 **Dependencies:** 3 · **Files:** `src/retailsense/models/baselines.py`, `src/retailsense/models/evaluate.py`, `tests/` · **Scope:** Medium
 
 ### Task 5: LightGBM global model with MLflow tracking
+**Finding from Task 4:** bar to beat is `weekday_mean_4` (mean RMSLE 0.466; windows 0.425 / 0.443 / 0.531). The newest window is harder mainly because SCHOOL AND OFFICE SUPPLIES jumps at back-to-school (about 248 to 3,237 units/day; without that family the windows score 0.422 / 0.429 / 0.436). A yearly or season signal may be needed; check this family separately.
 **In simple words:** teach one model to predict all shops and products, and record every experiment.
 **Description:** train LightGBM on `log1p(sales)` with the Task 3 features; early stopping on the *previous* window only;
 log params, metrics and the model to MLflow; error by family, store type and promo/no-promo.
