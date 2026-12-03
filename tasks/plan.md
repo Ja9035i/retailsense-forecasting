@@ -94,7 +94,7 @@ raw CSVs ─► Parquet ─► validation/EDA ─► leak-safe features ─► b
 
 ### Phase 1: Foundation
 - [x] Task 1: Project skeleton, environment, data copy and Parquet conversion
-- [ ] Task 2: Data validation and EDA report
+- [x] Task 2: Data validation and EDA report
 - [ ] Task 3: Leak-proof feature table
 
 ### Checkpoint 1: Foundation

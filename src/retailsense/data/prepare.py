@@ -59,7 +59,7 @@ def read_typed_csv(path: Path, schema: dict[str, str]) -> pd.DataFrame:
             # Casting alone would silently wrap a too-large number around.
             limits = np.iinfo(kind)
             if not frame[column].between(limits.min, limits.max).all():
-                raise ValueError(f"{path.name}: column {column} has missing or out-of-range values for {kind}")
+                raise ValueError(f"{path.name}: {column} has missing or out-of-range values for {kind}")
         if kind == "bool" and frame[column].dtype != bool:
             raise ValueError(f"{path.name}: column {column} must contain only True/False")
         frame[column] = frame[column].astype(kind)
