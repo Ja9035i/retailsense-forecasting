@@ -13,7 +13,7 @@ Working agreement: after every task, explain what / why / how / interview points
 ## Phase 2: Forecasting
 - [x] **Task 4** — Baselines + rolling-origin evaluation harness (RMSLE / MAE / WAPE)
 - [x] **Task 5** — LightGBM global model + MLflow tracking
-- [ ] **Task 6** — Model comparison table (adds ETS + tuned LightGBM)
+- [x] **Task 6** — Model comparison table (adds ETS + tuned LightGBM)
 - [ ] **Task 7** — Prediction ranges (P10 / P50 / P90) + coverage check
 - [ ] **Task 8** — SHAP explanations + `explain()`
 

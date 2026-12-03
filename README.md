@@ -17,6 +17,7 @@ python -m retailsense.data.prepare   # data/raw/*.csv -> data/processed/*.parque
 python -m retailsense.features.build  # -> data/processed/features.parquet
 python -m retailsense.models.baselines  # -> reports/baselines.md
 python -m retailsense.models.train      # -> reports/lightgbm.md (about 5-20 minutes)
+python -m retailsense.models.compare    # -> reports/model_comparison.md (tuning + ETS, 30-60 minutes)
 mlflow ui --backend-store-uri sqlite:///mlflow.db  # browse the logged runs
 pytest
 ```

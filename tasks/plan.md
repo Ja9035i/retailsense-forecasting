@@ -105,12 +105,12 @@ raw CSVs ─► Parquet ─► validation/EDA ─► leak-safe features ─► b
 ### Phase 2: Forecasting
 - [x] Task 4: Baselines and the evaluation harness
 - [x] Task 5: LightGBM global model with MLflow tracking
-- [ ] Task 6: Model comparison table
+- [x] Task 6: Model comparison table
 - [ ] Task 7: Prediction ranges (quantiles) with a coverage check
 - [ ] Task 8: SHAP explanations
 
 ### Checkpoint 2: Forecasting works
-- [ ] LightGBM beats every baseline on RMSLE in all three windows (or the gap is honestly explained)
+- [x] LightGBM beats every baseline on RMSLE in all three windows (or the gap is honestly explained)
 - [ ] The 80% range covers roughly 80% of actual values
 - [ ] Human review of the results table
 
@@ -233,6 +233,7 @@ final table: model, RMSLE per window, mean, WAPE, training time; short written r
 **Dependencies:** 5 · **Files:** `src/retailsense/models/compare.py`, `reports/model_comparison.md` · **Scope:** Small–Medium
 
 ### Task 7: Prediction ranges (quantiles) with a coverage check
+**Finding from Task 6:** the default LightGBM settings stay (tuning on 05-28/06-13: default 0.385, others 0.387-0.389). Final mean RMSLE 0.392 vs 0.466 best baseline; on 150 sampled series LightGBM 0.388, ETS 0.423, baseline 0.448. Build the quantile models on the default settings.
 **In simple words:** give "between 80 and 130 units", and check that the range is honest.
 **Description:** LightGBM quantile models for P10 / P50 / P90; coverage and width per window and per segment;
 conformal calibration if coverage is off.

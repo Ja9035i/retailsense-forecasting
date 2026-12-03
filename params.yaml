@@ -18,3 +18,11 @@ training:
   early_stopping: 100
   # Options compared on windows that come before the scoring windows. null = all history.
   train_start_options: [null, "2015-06-01"]
+
+# Task 6. Small search, scored only on the windows before the scoring windows.
+tuning:
+  ets_sample_size: 150
+  candidates:
+    fewer_leaves: {num_leaves: 63}
+    more_leaves: {num_leaves: 255, min_data_in_leaf: 200}
+    slower_learning: {learning_rate: 0.02}
