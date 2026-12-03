@@ -104,7 +104,7 @@ raw CSVs ─► Parquet ─► validation/EDA ─► leak-safe features ─► b
 
 ### Phase 2: Forecasting
 - [x] Task 4: Baselines and the evaluation harness
-- [ ] Task 5: LightGBM global model with MLflow tracking
+- [x] Task 5: LightGBM global model with MLflow tracking
 - [ ] Task 6: Model comparison table
 - [ ] Task 7: Prediction ranges (quantiles) with a coverage check
 - [ ] Task 8: SHAP explanations
@@ -222,6 +222,7 @@ log params, metrics and the model to MLflow; error by family, store type and pro
 **Dependencies:** 3, 4 · **Files:** `src/retailsense/models/train.py`, `params.yaml`, `tests/test_train.py` · **Scope:** Medium
 
 ### Task 6: Model comparison table
+**Finding from Task 5:** LightGBM (all history) mean RMSLE 0.392 vs 0.466 for the baseline; windows 0.377 / 0.397 / 0.401. Training start chosen on earlier windows: all history 0.385 vs from 2015-06-01 0.389. These three windows have now been scored once; tune only on earlier windows.
 **In simple words:** one table that shows which model is best and by how much.
 **Description:** add a classical model (ETS) on a sample of series, plus a lightly tuned LightGBM (small, time-based search);
 final table: model, RMSLE per window, mean, WAPE, training time; short written ranking.

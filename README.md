@@ -16,5 +16,7 @@ pip install -e . --no-deps
 python -m retailsense.data.prepare   # data/raw/*.csv -> data/processed/*.parquet
 python -m retailsense.features.build  # -> data/processed/features.parquet
 python -m retailsense.models.baselines  # -> reports/baselines.md
+python -m retailsense.models.train      # -> reports/lightgbm.md (about 5-20 minutes)
+mlflow ui --backend-store-uri sqlite:///mlflow.db  # browse the logged runs
 pytest
 ```

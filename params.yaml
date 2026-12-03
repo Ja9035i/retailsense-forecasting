@@ -1,0 +1,20 @@
+lightgbm:
+  objective: regression
+  metric: rmse          # on log1p(sales), so this is RMSLE
+  learning_rate: 0.05
+  num_leaves: 127
+  min_data_in_leaf: 100
+  feature_fraction: 0.8
+  bagging_fraction: 0.8
+  bagging_freq: 1
+  lambda_l2: 1.0
+  seed: 42
+  deterministic: true
+  force_row_wise: true
+  verbosity: -1
+
+training:
+  max_rounds: 3000
+  early_stopping: 100
+  # Options compared on windows that come before the scoring windows. null = all history.
+  train_start_options: [null, "2015-06-01"]
