@@ -1,0 +1,18 @@
+# RetailSense: demand forecasting and replenishment
+
+Work in progress. Plan and task list: [tasks/plan.md](tasks/plan.md), [tasks/todo.md](tasks/todo.md).
+
+## Data
+Kaggle competition **Store Sales - Time Series Forecasting** (Corporacion Favorita, Ecuador).
+The data is not committed. Download it and put these five files in `data/raw/`:
+`train.csv`, `test.csv`, `stores.csv`, `oil.csv`, `holidays_events.csv`.
+
+## Setup (Windows PowerShell)
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+pip install -e . --no-deps
+python -m retailsense.data.prepare   # data/raw/*.csv -> data/processed/*.parquet
+pytest
+```
