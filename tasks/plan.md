@@ -95,11 +95,11 @@ raw CSVs ─► Parquet ─► validation/EDA ─► leak-safe features ─► b
 ### Phase 1: Foundation
 - [x] Task 1: Project skeleton, environment, data copy and Parquet conversion
 - [x] Task 2: Data validation and EDA report
-- [ ] Task 3: Leak-proof feature table
+- [x] Task 3: Leak-proof feature table
 
 ### Checkpoint 1: Foundation
-- [ ] `python -m retailsense.data.prepare` and the feature build run from scratch; all tests pass
-- [ ] A "no future information" test proves features never look past the forecast origin
+- [x] `python -m retailsense.data.prepare` and the feature build run from scratch; all tests pass
+- [x] A "no future information" test proves features never look past the forecast origin
 - [ ] Human review of the EDA findings and feature list
 
 ### Phase 2: Forecasting

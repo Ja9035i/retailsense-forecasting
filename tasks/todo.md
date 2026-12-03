@@ -6,7 +6,7 @@ Working agreement: after every task, explain what / why / how / interview points
 ## Phase 1: Foundation
 - [x] **Task 1** — Skeleton, venv, copy the 5 CSVs from `D:\retail\...\data\raw`, convert to Parquet
 - [x] **Task 2** — Data validation + EDA report (Dec 25 gaps, 84 dead series, zeros, holidays, paydays, earthquake)
-- [ ] **Task 3** — Leak-proof features (lags ≥ 16, per-series, holidays, oil, promo) + no-future-information tests
+- [x] **Task 3** — Leak-proof features (lags ≥ 16, per-series, holidays, oil, promo) + no-future-information tests
 
 ### ✅ Checkpoint 1 — rebuild from scratch works; leakage tests pass; review EDA and features
 

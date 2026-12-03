@@ -14,5 +14,6 @@ python -m venv .venv
 pip install -r requirements.txt
 pip install -e . --no-deps
 python -m retailsense.data.prepare   # data/raw/*.csv -> data/processed/*.parquet
+python -m retailsense.features.build  # -> data/processed/features.parquet
 pytest
 ```
