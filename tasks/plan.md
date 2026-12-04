@@ -250,13 +250,14 @@ conformal calibration if coverage is off.
 **Description:** global SHAP summary; `explain(store, family, date)` returns the top 5 drivers in plain words
 ("promotion today: +18%", "same weekday 4 weeks ago: +9%").
 **Acceptance criteria:**
-- [ ] Promotion and day-of-week appear among top drivers (sanity check; otherwise investigate)
-- [ ] `explain()` output sums close to the model's prediction (SHAP additivity test)
-- [ ] Handles unknown store/family with a clear error
+- [x] Promotion and day-of-week appear among top drivers (sanity check; otherwise investigate)
+- [x] `explain()` output sums close to the model's prediction (SHAP additivity test)
+- [x] Handles unknown store/family with a clear error
 **Verification:** `pytest tests/test_explain.py` · global plot reviewed
 **Dependencies:** 5 · **Files:** `src/retailsense/models/explain.py`, `tests/test_explain.py`, `reports/explanations.md` · **Scope:** Small–Medium
 
 ### Task 9: Replenishment policy and savings simulation
+**Finding from Task 8:** `onpromotion` ranks 5th and `day_of_week` 8th of 30 by mean |SHAP|; the weekly pattern is partly carried by same-weekday lags (lag_21/28/35). Saved model: `models/lightgbm.txt` (not committed; rebuild with `python -m retailsense.models.explain --retrain`). Before using P90 for safety stock, note its weaker coverage on big sellers (Task 7).
 **In simple words:** turn the forecast into "how much to order", and test it against a naive way.
 **Description:** order-up-to policy: target = forecast over (lead time + review period) + safety stock from the P90–P50 gap;
 naive policy = recent average. Simulate day by day over the validation windows. Assumptions are written first: lead time,
