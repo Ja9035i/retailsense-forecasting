@@ -22,6 +22,7 @@ python -m retailsense.models.quantile   # -> reports/intervals.md (about 90 minu
 python -m retailsense.models.explain    # -> reports/explanations.md, models/lightgbm.txt
 python -m retailsense.decision.simulate  # -> reports/replenishment.md (assumed costs)
 python -m retailsense.analysis.segments   # -> reports/abc_xyz.md
+python -m retailsense.analysis.promo_lift  # -> reports/promo_lift.md
 mlflow ui --backend-store-uri sqlite:///mlflow.db  # browse the logged runs
 pytest
 ```

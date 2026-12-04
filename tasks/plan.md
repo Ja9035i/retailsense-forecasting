@@ -117,10 +117,10 @@ raw CSVs ─► Parquet ─► validation/EDA ─► leak-safe features ─► b
 ### Phase 3: Decisions and analysis
 - [x] Task 9: Replenishment policy and savings simulation
 - [x] Task 10: Inventory KPIs and ABC/XYZ segments
-- [ ] Task 11: Promotion-lift analysis
+- [x] Task 11: Promotion-lift analysis
 
 ### Checkpoint 3: Decision story
-- [ ] Reorder policy beats the naive policy in the simulation, with assumptions and sensitivity shown
+- [x] Reorder policy beats the naive policy in the simulation, with assumptions and sensitivity shown
 - [ ] Human review: are the assumptions believable and clearly labelled?
 
 ### Phase 4: Real-software side (MLOps)
@@ -288,11 +288,13 @@ sales); forecast accuracy and policy results per segment.
 estimate % lift with a confidence interval; placebo test (future promotions should not "cause" today's sales); limits stated
 (promotions are not randomly assigned).
 **Acceptance criteria:**
-- [ ] Lift reported overall and for the top families, with confidence intervals
-- [ ] Placebo coefficient is near zero; if not, the report says so and weakens the claim
-- [ ] A plain-English conclusion with limitations
+- [x] Lift reported overall and for the top families, with confidence intervals
+- [x] Placebo coefficient is near zero; if not, the report says so and weakens the claim
+- [x] A plain-English conclusion with limitations
 **Verification:** notebook executes · `pytest tests/test_promo.py` (synthetic data with a known lift is recovered)
 **Dependencies:** 3 · **Files:** `src/retailsense/analysis/promo_lift.py`, `notebooks/02_promo_lift.ipynb`, `tests/test_promo.py`, `reports/promo_lift.md` · **Scope:** Medium
+
+**Result of Task 11:** main model +14.3% (placebo +0.1%, passes); store-family + date effects only +24% fails its placebo. Top-10 families by units show -0.7% to +2.9% on the yes/no measure because many are on promotion most days; item-count measure added afterwards (exploratory).
 
 ### Task 12: Reproducible pipeline (DVC + params + MLflow registry)
 **In simple words:** one command rebuilds everything and remembers each version.

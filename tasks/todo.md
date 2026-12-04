@@ -22,7 +22,7 @@ Working agreement: after every task, explain what / why / how / interview points
 ## Phase 3: Decisions and analysis
 - [x] **Task 9** — Replenishment policy + savings simulation (assumptions + sensitivity)
 - [x] **Task 10** — Inventory KPIs + ABC/XYZ segments (units-based)
-- [ ] **Task 11** — Promotion-lift analysis (with placebo test)
+- [x] **Task 11** — Promotion-lift analysis (with placebo test)
 
 ### ✅ Checkpoint 3 — policy beats naive in simulation; assumptions reviewed
 
