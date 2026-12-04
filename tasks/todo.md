@@ -27,7 +27,7 @@ Working agreement: after every task, explain what / why / how / interview points
 ### ✅ Checkpoint 3 — policy beats naive in simulation; assumptions reviewed
 
 ## Phase 4: Real-software side
-- [ ] **Task 12** — DVC pipeline + params + MLflow registry (`champion`)
+- [x] **Task 12** — DVC pipeline + params + MLflow registry (`champion`)
 - [ ] **Task 13** — FastAPI + Docker (Docker 28.5.1 already installed)
 - [ ] **Task 14** — GitHub Actions CI + data-validation gate
 - [ ] **Task 15** — Drift monitoring (PSI / KS) with injected-shift test

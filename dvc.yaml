@@ -1,0 +1,191 @@
+# `dvc repro` rebuilds only what changed. Run it with the project's .venv activated.
+# Reports and metrics stay in git (cache: false); data and the model are cached by DVC.
+# Not included: retailsense.models.compare (tuning and ETS, a one-off study).
+stages:
+  prepare:
+    cmd: python -m retailsense.data.prepare
+    deps:
+      - src/retailsense/data/prepare.py
+      - data/raw/train.csv
+      - data/raw/test.csv
+      - data/raw/stores.csv
+      - data/raw/oil.csv
+      - data/raw/holidays_events.csv
+    outs:
+      - data/processed/train.parquet
+      - data/processed/test.parquet
+      - data/processed/stores.parquet
+      - data/processed/oil.parquet
+      - data/processed/holidays_events.parquet
+
+  features:
+    cmd: python -m retailsense.features.build
+    deps:
+      - src/retailsense/features/build.py
+      - src/retailsense/data/validate.py
+      - data/processed/train.parquet
+      - data/processed/test.parquet
+      - data/processed/stores.parquet
+      - data/processed/oil.parquet
+      - data/processed/holidays_events.parquet
+    outs:
+      - data/processed/features.parquet
+
+  baselines:
+    cmd: python -m retailsense.models.baselines
+    deps:
+      - src/retailsense/data/validate.py
+      - src/retailsense/features/build.py
+      - src/retailsense/models/baselines.py
+      - src/retailsense/models/evaluate.py
+      - data/processed/train.parquet
+    outs:
+      - reports/baselines.md:
+          cache: false
+
+  train:
+    cmd: python -m retailsense.models.registry
+    deps:
+      - src/retailsense/data/validate.py
+      - src/retailsense/features/build.py
+      - src/retailsense/metrics.py
+      - src/retailsense/models/baselines.py
+      - src/retailsense/models/evaluate.py
+      - src/retailsense/models/registry.py
+      - src/retailsense/models/train.py
+      - data/processed/train.parquet
+      - data/processed/test.parquet
+      - data/processed/features.parquet
+    params:
+      - lightgbm
+      - training.max_rounds
+      - training.early_stopping
+    outs:
+      - models/lightgbm.txt
+    metrics:
+      - metrics/final_model.json:
+          cache: false
+
+  evaluate:
+    cmd: python -m retailsense.models.train
+    deps:
+      - src/retailsense/data/validate.py
+      - src/retailsense/features/build.py
+      - src/retailsense/metrics.py
+      - src/retailsense/models/baselines.py
+      - src/retailsense/models/evaluate.py
+      - src/retailsense/models/train.py
+      - data/processed/train.parquet
+      - data/processed/stores.parquet
+      - data/processed/features.parquet
+    params:
+      - lightgbm
+      - training
+    outs:
+      - reports/lightgbm.md:
+          cache: false
+    metrics:
+      - metrics/forecast.json:
+          cache: false
+
+  quantile:
+    cmd: python -m retailsense.models.quantile
+    deps:
+      - src/retailsense/data/validate.py
+      - src/retailsense/features/build.py
+      - src/retailsense/metrics.py
+      - src/retailsense/models/baselines.py
+      - src/retailsense/models/evaluate.py
+      - src/retailsense/models/quantile.py
+      - src/retailsense/models/train.py
+      - data/processed/train.parquet
+      - data/processed/features.parquet
+    params:
+      - lightgbm
+      - training.max_rounds
+      - training.early_stopping
+    outs:
+      - data/processed/quantile_raw.parquet
+      - data/processed/quantile_predictions.parquet
+      - reports/intervals.md:
+          cache: false
+      - reports/figures/intervals.png:
+          cache: false
+    metrics:
+      - metrics/intervals.json:
+          cache: false
+
+  explain:
+    cmd: python -m retailsense.models.explain
+    deps:
+      - src/retailsense/data/validate.py
+      - src/retailsense/features/build.py
+      - src/retailsense/metrics.py
+      - src/retailsense/models/baselines.py
+      - src/retailsense/models/evaluate.py
+      - src/retailsense/models/explain.py
+      - src/retailsense/models/registry.py
+      - src/retailsense/models/train.py
+      - data/processed/train.parquet
+      - data/processed/features.parquet
+      - models/lightgbm.txt
+    outs:
+      - reports/explanations.md:
+          cache: false
+      - reports/figures/explanations.png:
+          cache: false
+
+  simulate:
+    cmd: python -m retailsense.decision.simulate
+    deps:
+      - src/retailsense/data/validate.py
+      - src/retailsense/decision/policy.py
+      - src/retailsense/decision/simulate.py
+      - src/retailsense/features/build.py
+      - src/retailsense/metrics.py
+      - src/retailsense/models/baselines.py
+      - src/retailsense/models/evaluate.py
+      - data/processed/train.parquet
+      - data/processed/quantile_predictions.parquet
+    params:
+      - replenishment
+    outs:
+      - reports/replenishment.md:
+          cache: false
+      - reports/figures/replenishment.png:
+          cache: false
+    metrics:
+      - metrics/replenishment.json:
+          cache: false
+
+  segments:
+    cmd: python -m retailsense.analysis.segments
+    deps:
+      - src/retailsense/analysis/segments.py
+      - src/retailsense/data/validate.py
+      - src/retailsense/decision/policy.py
+      - src/retailsense/decision/simulate.py
+      - src/retailsense/features/build.py
+      - src/retailsense/metrics.py
+      - src/retailsense/models/baselines.py
+      - src/retailsense/models/evaluate.py
+      - data/processed/train.parquet
+      - data/processed/quantile_predictions.parquet
+    params:
+      - replenishment
+    outs:
+      - reports/abc_xyz.md:
+          cache: false
+
+  promo_lift:
+    cmd: python -m retailsense.analysis.promo_lift
+    deps:
+      - src/retailsense/analysis/promo_lift.py
+      - src/retailsense/data/validate.py
+      - src/retailsense/features/build.py
+      - src/retailsense/models/baselines.py
+      - src/retailsense/models/evaluate.py
+      - data/processed/features.parquet
+    outs:
+      - reports/promo_lift.md:
+          cache: false

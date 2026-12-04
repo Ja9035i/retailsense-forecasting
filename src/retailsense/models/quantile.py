@@ -13,6 +13,7 @@ import yaml
 
 from retailsense.data.validate import KEYS, series_status
 from retailsense.features.build import HORIZON
+from retailsense.metrics import write_metrics
 from retailsense.models.baselines import markdown_table
 from retailsense.models.evaluate import WINDOW_STARTS, rmsle
 from retailsense.models.train import LightGBMForecaster, run
@@ -248,6 +249,9 @@ def main() -> None:
     text = _report(raw, calibrated, adjustments)
     args.out.write_text(text, encoding="utf-8")
     _log(base, calibrated)
+    coverage = coverage_summary(calibrated, "window")["coverage"]
+    named = {f"coverage_{start:%m_%d}": value for start, value in coverage.items()}
+    write_metrics(Path("metrics/intervals.json"), named)
     print(text.split("## Live series by promotion")[0])
 
 

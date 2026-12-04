@@ -14,6 +14,7 @@ import yaml
 
 from retailsense.data.validate import KEYS
 from retailsense.features.build import FEATURES, HORIZON
+from retailsense.metrics import write_metrics
 from retailsense.models.baselines import markdown_table, weekday_mean_4, zero_dead
 from retailsense.models.evaluate import WINDOW_STARTS, evaluate, rmsle, wape
 
@@ -222,6 +223,7 @@ def main() -> None:
         "## By product family (RMSLE, average of windows, hardest first)", markdown_table(families),
         "## What the model relies on (last window's model)", markdown_table(gain),
     ]
+    write_metrics(Path("metrics/forecast.json"), compare.loc["lightgbm"].to_dict())
     args.out.write_text("\n\n".join(sections) + "\n", encoding="utf-8")
     print("\n".join([markdown_table(selection_table), markdown_table(compare)]))
 

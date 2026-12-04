@@ -301,13 +301,14 @@ estimate % lift with a confidence interval; placebo test (future promotions shou
 **Description:** `dvc.yaml` stages (prepare → features → train → evaluate → quantile → explain → simulate), `params.yaml`,
 MLflow registry with alias `champion`.
 **Acceptance criteria:**
-- [ ] `dvc repro` runs end to end; changing one parameter reruns only the needed stages
-- [ ] The champion model can be loaded by alias; metrics files are tracked
+- [x] `dvc repro` runs end to end; changing one parameter reruns only the needed stages
+- [x] The champion model can be loaded by alias; metrics files are tracked
 **Verification:** run `dvc repro` twice (second run does nothing) · change a param and observe partial rerun
 **Dependencies:** 5, 7, 8, 9 · **Files:** `dvc.yaml`, `params.yaml`, `src/retailsense/models/registry.py` · **Scope:** Medium
 
 ### Task 13: API and Docker
 **In simple words:** let other programs ask for forecasts, inside a box that runs anywhere.
+**From Task 12:** a full `dvc repro` reproduced the data, model and reports on the same machine. `load_champion()` reads the local `mlflow.db`, which a container will not have unless it is copied or `models/lightgbm.txt` is used instead. The newest trained model always becomes champion.
 **Description:** FastAPI `/health`, `/forecast` (store, family, horizon → P10/P50/P90 + top drivers), `/replenish`;
 Pydantic validation; CORS for the web app; Dockerfile + compose; latency measured.
 **Acceptance criteria:**

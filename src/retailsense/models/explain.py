@@ -15,10 +15,11 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from retailsense.data.validate import KEYS, series_status
+from retailsense.data.validate import series_status
 from retailsense.features.build import FEATURES, HORIZON
 from retailsense.models.baselines import markdown_table
-from retailsense.models.train import CATEGORICAL, LightGBMForecaster
+from retailsense.models.registry import train_final
+from retailsense.models.train import CATEGORICAL
 
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 SAMPLE_ROWS = 2000
@@ -258,11 +259,8 @@ def main() -> None:
 
     if args.retrain or not args.model.exists():
         config = yaml.safe_load(args.params.read_text(encoding="utf-8"))
-        training = config["training"]
-        model = LightGBMForecaster(
-            features, config["lightgbm"], training["max_rounds"], training["early_stopping"]
-        )
-        model(sales, pd.read_parquet(args.data_dir / "test.parquet")[["date", *KEYS]])
+        future = pd.read_parquet(args.data_dir / "test.parquet")
+        model = train_final(sales, features, future, config)
         args.model.parent.mkdir(parents=True, exist_ok=True)
         model.booster.save_model(args.model)
         print(f"trained {model.fits[-1]['rounds']} trees -> {args.model}", flush=True)

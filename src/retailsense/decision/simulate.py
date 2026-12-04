@@ -14,6 +14,7 @@ import yaml
 
 from retailsense.data.validate import KEYS
 from retailsense.decision.policy import naive_targets, smart_targets
+from retailsense.metrics import write_metrics
 from retailsense.models.baselines import markdown_table
 
 SIZE_BINS = [-np.inf, 10, 100, 1000, np.inf]
@@ -239,6 +240,24 @@ def report(shop: Shop, settings: dict, figure: Path) -> str:
     )
 
 
+def headline(shop: Shop, settings: dict) -> dict:
+    """Cost and fill rate of the forecast rule and of the best naive buffer."""
+    lead = settings["lead_time"]
+    costs = lead, settings["holding_cost"], settings["stockout_cost"]
+    forecast = shop.score(shop.smart(lead, settings["safety_multiplier"]), *costs)
+    naive = min(
+        (shop.score(shop.naive(lead, b), *costs) for b in settings["naive_buffers"]),
+        key=lambda row: row["total_cost"],
+    )
+    return {
+        "forecast_rule_cost": forecast["total_cost"],
+        "forecast_rule_fill_rate": forecast["fill_rate"],
+        "best_naive_cost": naive["total_cost"],
+        "best_naive_fill_rate": naive["fill_rate"],
+        "saving_percent": 100 * (1 - forecast["total_cost"] / naive["total_cost"]),
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--data-dir", type=Path, default=Path("data/processed"))
@@ -252,6 +271,7 @@ def main() -> None:
     shop = Shop(forecasts, sales, settings["naive_lookback"])
     text = report(shop, settings, args.out.parent / "figures" / "replenishment.png")
     args.out.write_text(text, encoding="utf-8")
+    write_metrics(Path("metrics/replenishment.json"), headline(shop, settings))
     print(text)
 
 
