@@ -116,7 +116,7 @@ raw CSVs ─► Parquet ─► validation/EDA ─► leak-safe features ─► b
 
 ### Phase 3: Decisions and analysis
 - [x] Task 9: Replenishment policy and savings simulation
-- [ ] Task 10: Inventory KPIs and ABC/XYZ segments
+- [x] Task 10: Inventory KPIs and ABC/XYZ segments
 - [ ] Task 11: Promotion-lift analysis
 
 ### Checkpoint 3: Decision story
@@ -275,13 +275,14 @@ holding cost per unit-day, stock-out cost, and the rule that observed sales stan
 **Description:** ABC by share of **units** sold (no prices in this data), XYZ by variability (coefficient of variation of weekly
 sales); forecast accuracy and policy results per segment.
 **Acceptance criteria:**
-- [ ] Every series falls in exactly one segment; segment shares sum to 100%
-- [ ] Segment rules documented, including that ABC uses units, not revenue
-- [ ] Accuracy and simulation results shown per segment
+- [x] Every series falls in exactly one segment; segment shares sum to 100%
+- [x] Segment rules documented, including that ABC uses units, not revenue
+- [x] Accuracy and simulation results shown per segment
 **Verification:** `pytest tests/test_segments.py` · table review
 **Dependencies:** 5, 9 · **Files:** `src/retailsense/analysis/segments.py`, `tests/test_segments.py`, `reports/abc_xyz.md` · **Scope:** Small
 
 ### Task 11: Promotion-lift analysis
+**Finding from Task 10:** AX is 227 series (13%) but 79% of units, WAPE 0.104, yet its range covers only 0.72. CZ is hardest (WAPE 0.43, forecasts 30% low).
 **In simple words:** find out whether promotions really increase sales, and by how much.
 **Description:** regression on `log1p(sales)` with store-family and date effects, controlling for day of week and holidays;
 estimate % lift with a confidence interval; placebo test (future promotions should not "cause" today's sales); limits stated
