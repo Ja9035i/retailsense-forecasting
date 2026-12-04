@@ -111,7 +111,7 @@ raw CSVs ─► Parquet ─► validation/EDA ─► leak-safe features ─► b
 
 ### Checkpoint 2: Forecasting works
 - [x] LightGBM beats every baseline on RMSLE in all three windows (or the gap is honestly explained)
-- [ ] The 80% range covers roughly 80% of actual values
+- [x] The 80% range covers roughly 80% of actual values
 - [ ] Human review of the results table
 
 ### Phase 3: Decisions and analysis
@@ -238,13 +238,14 @@ final table: model, RMSLE per window, mean, WAPE, training time; short written r
 **Description:** LightGBM quantile models for P10 / P50 / P90; coverage and width per window and per segment;
 conformal calibration if coverage is off.
 **Acceptance criteria:**
-- [ ] The P10–P90 range covers 80% ± 5 points of actual values in each window (after calibration if needed)
-- [ ] Quantiles never cross (P10 ≤ P50 ≤ P90)
-- [ ] A coverage plot and table in `reports/intervals.md`
+- [x] The P10–P90 range covers 80% ± 5 points of actual values in each window (after calibration if needed)
+- [x] Quantiles never cross (P10 ≤ P50 ≤ P90)
+- [x] A coverage plot and table in `reports/intervals.md`
 **Verification:** `pytest tests/test_intervals.py` · report review
 **Dependencies:** 5 · **Files:** `src/retailsense/models/quantile.py`, `reports/intervals.md`, `tests/test_intervals.py` · **Scope:** Medium
 
 ### Task 8: SHAP explanations
+**Finding from Task 7:** calibrated P10-P90 coverage is 0.815 / 0.789 / 0.792 (live series 0.807 / 0.779 / 0.782). Weaker for series over 1000 units a day (0.71) and promotion rows (0.75); revisit before Task 9 uses P90 for safety stock. P50 mean RMSLE 0.390.
 **In simple words:** show what pushed each prediction up or down.
 **Description:** global SHAP summary; `explain(store, family, date)` returns the top 5 drivers in plain words
 ("promotion today: +18%", "same weekday 4 weeks ago: +9%").
