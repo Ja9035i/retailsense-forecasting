@@ -8,10 +8,10 @@ version = "0.1.0"
 description = "Store-level demand forecasting and replenishment (Favorita data)"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = ["pandas", "pyarrow", "lightgbm", "mlflow", "pyyaml", "statsmodels", "matplotlib", "dvc"]
+dependencies = ["pandas", "pyarrow", "lightgbm", "mlflow", "pyyaml", "statsmodels", "matplotlib", "dvc", "fastapi", "uvicorn", "pydantic"]
 
 [project.optional-dependencies]
-dev = ["pytest", "ruff", "matplotlib", "nbconvert", "nbformat", "ipykernel"]
+dev = ["pytest", "httpx", "ruff", "matplotlib", "nbconvert", "nbformat", "ipykernel"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -1,0 +1,10 @@
+# Send only what the Dockerfile copies: no data, no keys, no virtual environment.
+*
+!requirements.txt
+!requirements-serve.txt
+!pyproject.toml
+!README.md
+!src
+!models/serving
+**/__pycache__
+**/*.egg-info

@@ -189,3 +189,29 @@ stages:
     outs:
       - reports/promo_lift.md:
           cache: false
+
+  bundle:
+    cmd: python -m retailsense.serving.bundle
+    deps:
+      - src/retailsense/data/validate.py
+      - src/retailsense/features/build.py
+      - src/retailsense/metrics.py
+      - src/retailsense/models/baselines.py
+      - src/retailsense/models/evaluate.py
+      - src/retailsense/models/quantile.py
+      - src/retailsense/models/registry.py
+      - src/retailsense/models/train.py
+      - src/retailsense/serving/bundle.py
+      - data/processed/train.parquet
+      - data/processed/test.parquet
+      - data/processed/features.parquet
+      - data/processed/quantile_raw.parquet
+      - models/lightgbm.txt
+    params:
+      - lightgbm
+      - training.max_rounds
+      - training.early_stopping
+      - replenishment.lead_time
+      - replenishment.safety_multiplier
+    outs:
+      - models/serving

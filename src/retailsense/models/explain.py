@@ -103,6 +103,16 @@ class Explainer:
         status = series_status(history, as_of=history["date"].max())
         self.status = {(int(r.store_nbr), str(r.family)): r.status for r in status.itertuples()}
 
+    @classmethod
+    def from_parts(cls, booster: lgb.Booster, rows: pd.DataFrame, status: dict) -> "Explainer":
+        """From saved forecast rows and series statuses, without the sales history."""
+        explainer = cls.__new__(cls)
+        explainer.booster = booster
+        explainer.rows = rows.astype({column: "category" for column in CATEGORICAL})
+        explainer.first, explainer.last = rows["date"].min(), rows["date"].max()
+        explainer.status = status
+        return explainer
+
     def explain(self, store: int, family: str, date, top: int = 5) -> dict:
         """The forecast for one store, family and day, with its `top` biggest drivers."""
         date = pd.Timestamp(date)

@@ -367,8 +367,8 @@ stages:
       size: 3533
     - path: src/retailsense/models/explain.py
       hash: md5
-      md5: 307842e61c56565faa99169f1f65d81c
-      size: 12430
+      md5: 1e53f0e7cc5cb122293729abe199499f
+      size: 12929
     - path: src/retailsense/models/registry.py
       hash: md5
       md5: 993ad3bf612c59525a31a2a23a2d6f7b
@@ -592,3 +592,88 @@ stages:
       hash: md5
       md5: 817f27bead8e4ab7d0297b7db71c98d7
       size: 4234
+  bundle:
+    cmd: python -m retailsense.serving.bundle
+    deps:
+    - path: data/processed/features.parquet
+      hash: md5
+      md5: a5af644467bf3e6dd7203259cb9c11a5
+      size: 62745995
+    - path: data/processed/quantile_raw.parquet
+      hash: md5
+      md5: 0f1127293a45571ef6d0dffdb8a96959
+      size: 4316785
+    - path: data/processed/test.parquet
+      hash: md5
+      md5: e2d3f010373f0c2c86724a63cb80b57c
+      size: 193038
+    - path: data/processed/train.parquet
+      hash: md5
+      md5: ec61ad222c48268f75c374b3bceab7e0
+      size: 22840777
+    - path: models/lightgbm.txt
+      hash: md5
+      md5: 8baa89416f976938279f456703de8937
+      size: 15714639
+    - path: src/retailsense/data/validate.py
+      hash: md5
+      md5: e2bcec63b2d26cdb1ba4de3de5907843
+      size: 2926
+    - path: src/retailsense/features/build.py
+      hash: md5
+      md5: 62992aa62c38eae87026025548c427a7
+      size: 6620
+    - path: src/retailsense/metrics.py
+      hash: md5
+      md5: a9a90cbd11b4b5a572e4cd26b406c659
+      size: 452
+    - path: src/retailsense/models/baselines.py
+      hash: md5
+      md5: cfeceda326ba5575ecf149bc39c3e325
+      size: 5282
+    - path: src/retailsense/models/evaluate.py
+      hash: md5
+      md5: ba6ebd1d840e7a974bb34fdd4997fa9a
+      size: 3533
+    - path: src/retailsense/models/quantile.py
+      hash: md5
+      md5: 4d28054429b216272de4e0293adf5d73
+      size: 12177
+    - path: src/retailsense/models/registry.py
+      hash: md5
+      md5: 993ad3bf612c59525a31a2a23a2d6f7b
+      size: 2847
+    - path: src/retailsense/models/train.py
+      hash: md5
+      md5: 0bacf6361ad3f3179fb7d7303ef2c3fb
+      size: 10626
+    - path: src/retailsense/serving/bundle.py
+      hash: md5
+      md5: cd1c5eeb628ab2589d67e15a03f96919
+      size: 4106
+    params:
+      params.yaml:
+        lightgbm:
+          objective: regression
+          metric: rmse
+          learning_rate: 0.05
+          num_leaves: 127
+          min_data_in_leaf: 100
+          feature_fraction: 0.8
+          bagging_fraction: 0.8
+          bagging_freq: 1
+          lambda_l2: 1.0
+          seed: 42
+          deterministic: true
+          force_row_wise: true
+          verbosity: -1
+        replenishment.lead_time: 2
+        replenishment.safety_multiplier: 1.0
+        training.early_stopping: 100
+        training.max_rounds: 3000
+    outs:
+    - path: models/serving
+      hash: md5
+      md5: 1975c43ec7238c694e6871fd40e28ad6.dir
+      size: 108035843
+      nfiles: 6

@@ -17,6 +17,22 @@ Settings live in `params.yaml`, the steps in `dvc.yaml`, headline numbers in `me
 The model registry (`mlflow.db`) and DVC's data cache stay on this computer; no remote storage is set up.
 `models.compare` (tuning study) is a one-off and is not part of `dvc repro`.
 
+## Forecasting service
+`dvc repro` also builds `models/serving/` (champion model, range models, feature rows of the 16 forecast days).
+With Docker Desktop running:
+```powershell
+docker compose up --build      # then open http://127.0.0.1:8000/docs
+docker compose down            # stop it
+```
+Without Docker: `uvicorn retailsense.serving.api:create_app --factory`.
+- `GET /health`, `GET /forecast?store=1&family=BEVERAGES&horizon=16`
+- `POST /replenish` with `{"store": 1, "family": "BEVERAGES", "stock_on_hand": 2000}`
+- Response times: [reports/latency.md](reports/latency.md) (`python -m retailsense.serving.latency`)
+
+Limits: forecasts cover only the 16 days after the data ends; there is no login, so it listens on this
+computer only. `forecast` and its reasons come from the champion model; `p10`/`p50`/`p90` come from separate
+range models, so `forecast` can occasionally fall just outside the range (0.3% of 2,400 sampled days).
+
 ## Setup (Windows PowerShell)
 ```powershell
 python -m venv .venv

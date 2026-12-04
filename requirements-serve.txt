@@ -1,0 +1,10 @@
+# Only what the web service needs. Versions come from requirements.txt (pip -c).
+fastapi
+lightgbm
+numpy
+pandas
+pyarrow
+pydantic
+pyyaml
+scipy
+uvicorn

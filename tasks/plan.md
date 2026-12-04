@@ -312,14 +312,15 @@ MLflow registry with alias `champion`.
 **Description:** FastAPI `/health`, `/forecast` (store, family, horizon → P10/P50/P90 + top drivers), `/replenish`;
 Pydantic validation; CORS for the web app; Dockerfile + compose; latency measured.
 **Acceptance criteria:**
-- [ ] `docker compose up` serves the champion model; bad input → 422, unknown store → 404 (tested)
-- [ ] Container starts without the raw data file (uses the model and a small lookup table)
-- [ ] p95 latency per request reported
+- [x] `docker compose up` serves the champion model; bad input → 422, unknown store → 404 (tested)
+- [x] Container starts without the raw data file (uses the model and a small lookup table)
+- [x] p95 latency per request reported
 **Verification:** `pytest tests/test_api.py` · `docker compose up` + `curl` · confirm Docker/WSL2 works first
 **Dependencies:** 12 · **Files:** `src/retailsense/serving/api.py`, `Dockerfile`, `docker-compose.yml`, `tests/test_api.py` · **Scope:** Medium
 
 ### Task 14: CI and data-validation gate
 **In simple words:** tests run automatically on every change, and bad data stops the pipeline.
+**From Task 13:** the Docker build copies `models/serving`, which is not in git and needs the Kaggle data. The CI smoke test must first make a small bundle from synthetic data (`save_bundle`, as in tests/test_api.py).
 **Description:** GitHub Actions: ruff, pytest (synthetic fixtures only), Docker build smoke test; the validation from Task 2
 becomes a pipeline stage that fails on broken schema.
 **Acceptance criteria:**

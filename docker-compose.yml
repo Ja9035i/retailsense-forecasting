@@ -1,0 +1,9 @@
+# docker compose up --build   then open http://127.0.0.1:8000/docs
+services:
+  api:
+    build: .
+    image: retailsense-api
+    ports:
+      - "127.0.0.1:8000:8000"   # this computer only: the service has no login
+    environment:
+      RETAILSENSE_ALLOWED_ORIGINS: http://localhost:5173
