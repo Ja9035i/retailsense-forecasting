@@ -75,7 +75,8 @@ def markdown_table(frame: pd.DataFrame) -> str:
     header = [frame.index.name or "", *map(str, frame.columns)]
     lines = ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
     for name, values in frame.iterrows():
-        lines.append("| " + " | ".join([str(name), *(f"{v:.3f}" for v in values)]) + " |")
+        cells = [v if isinstance(v, str) else f"{v:.3f}" for v in values]
+        lines.append("| " + " | ".join([str(name), *cells]) + " |")
     return "\n".join(lines)
 
 

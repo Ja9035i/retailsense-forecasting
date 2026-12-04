@@ -26,3 +26,15 @@ tuning:
     fewer_leaves: {num_leaves: 63}
     more_leaves: {num_leaves: 255, min_data_in_leaf: 200}
     slower_learning: {learning_rate: 0.02}
+
+# Task 9. ASSUMPTIONS: the data has no costs, stock or delivery times, so these are made up and varied.
+replenishment:
+  lead_time: 2            # full days between placing an order and it arriving; orders are placed daily
+  holding_cost: 1.0       # cost units per unit left on the shelf overnight
+  stockout_cost: 10.0     # cost units per unit of demand that could not be sold
+  safety_multiplier: 1.0  # safety stock = this x the P90-P50 gap over the days covered
+  naive_lookback: 28      # naive rule: average of the last 28 days of sales
+  naive_buffers: [0, 0.5, 1, 2, 3, 4, 6]   # extra days of stock the naive rule keeps
+  safety_options: [0, 0.5, 1, 1.5, 2, 2.5, 3]
+  cost_ratios: [1, 2, 5, 10, 20, 50, 100]  # stock-out cost / holding cost
+  lead_times: [1, 2, 4, 7]
