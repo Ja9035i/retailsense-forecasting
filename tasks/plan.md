@@ -320,6 +320,7 @@ Pydantic validation; CORS for the web app; Dockerfile + compose; latency measure
 
 ### Task 14: CI and data-validation gate
 **In simple words:** tests run automatically on every change, and bad data stops the pipeline.
+**Status 2026-12-04:** built and committed locally. The gate runs inside the `prepare` stage. Both CI jobs were rehearsed in Linux containers (121 tests pass). Not done: no GitHub repository yet, so CI has never run there.
 **From Task 13:** the Docker build copies `models/serving`, which is not in git and needs the Kaggle data. The CI smoke test must first make a small bundle from synthetic data (`save_bundle`, as in tests/test_api.py).
 **Description:** GitHub Actions: ruff, pytest (synthetic fixtures only), Docker build smoke test; the validation from Task 2
 becomes a pipeline stage that fails on broken schema.

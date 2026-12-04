@@ -9,6 +9,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from retailsense.data.gate import check_data
+
 # Column -> type for every file. "date" columns are parsed as YYYY-MM-DD.
 SCHEMAS = {
     "train": {
@@ -89,6 +91,10 @@ def main() -> None:
 
     for name, rows in prepare(args.raw_dir, args.out_dir).items():
         print(f"{name:<16}{rows:>10,} rows")
+
+    # The gate: if this raises, the pipeline step fails and nothing later runs on bad data.
+    check_data(args.out_dir)
+    print("data checks passed")
 
 
 if __name__ == "__main__":
