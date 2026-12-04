@@ -225,6 +225,9 @@ def report(shop: Shop, settings: dict, figure: Path) -> str:
                 f"sales are in {by_family.idxmax()}.",
                 "## Limits",
                 "- 48 days of one summer. Other seasons may differ.\n"
+                f"- The forecast rule's highest fill rate tested is {smart['fill_rate'].max():.3f}; the "
+                f"naive rule with a large buffer reaches {naive['fill_rate'].max():.3f}. Where running "
+                "out is extremely costly, the naive rule can win.\n"
                 "- Units are mixed (items and weights), and every product gets the same costs.\n"
                 "- Fresh food spoils; ignoring that favours holding more stock.\n"
                 "- The ranges cover big sellers and promotion days less well (see intervals.md), so "

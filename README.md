@@ -20,6 +20,7 @@ python -m retailsense.models.train      # -> reports/lightgbm.md (about 5-20 min
 python -m retailsense.models.compare    # -> reports/model_comparison.md (tuning + ETS, 30-60 minutes)
 python -m retailsense.models.quantile   # -> reports/intervals.md (about 90 minutes)
 python -m retailsense.models.explain    # -> reports/explanations.md, models/lightgbm.txt
+python -m retailsense.decision.simulate  # -> reports/replenishment.md (assumed costs)
 mlflow ui --backend-store-uri sqlite:///mlflow.db  # browse the logged runs
 pytest
 ```

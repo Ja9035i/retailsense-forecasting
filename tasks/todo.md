@@ -20,7 +20,7 @@ Working agreement: after every task, explain what / why / how / interview points
 ### ✅ Checkpoint 2 — beats baselines in all 3 windows; 80% range covers ~80%; review
 
 ## Phase 3: Decisions and analysis
-- [ ] **Task 9** — Replenishment policy + savings simulation (assumptions + sensitivity)
+- [x] **Task 9** — Replenishment policy + savings simulation (assumptions + sensitivity)
 - [ ] **Task 10** — Inventory KPIs + ABC/XYZ segments (units-based)
 - [ ] **Task 11** — Promotion-lift analysis (with placebo test)
 

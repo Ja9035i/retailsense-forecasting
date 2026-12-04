@@ -74,6 +74,7 @@ Among sellers under 10 a day, 85% of the forecast rule's lost sales are in SCHOO
 ## Limits
 
 - 48 days of one summer. Other seasons may differ.
+- The forecast rule's highest fill rate tested is 0.991; the naive rule with a large buffer reaches 0.999. Where running out is extremely costly, the naive rule can win.
 - Units are mixed (items and weights), and every product gets the same costs.
 - Fresh food spoils; ignoring that favours holding more stock.
 - The ranges cover big sellers and promotion days less well (see intervals.md), so their safety stock may be too small.

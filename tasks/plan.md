@@ -115,7 +115,7 @@ raw CSVs ─► Parquet ─► validation/EDA ─► leak-safe features ─► b
 - [ ] Human review of the results table
 
 ### Phase 3: Decisions and analysis
-- [ ] Task 9: Replenishment policy and savings simulation
+- [x] Task 9: Replenishment policy and savings simulation
 - [ ] Task 10: Inventory KPIs and ABC/XYZ segments
 - [ ] Task 11: Promotion-lift analysis
 
@@ -263,13 +263,14 @@ conformal calibration if coverage is off.
 naive policy = recent average. Simulate day by day over the validation windows. Assumptions are written first: lead time,
 holding cost per unit-day, stock-out cost, and the rule that observed sales stand in for demand. Sensitivity over cost ratios.
 **Acceptance criteria:**
-- [ ] KPIs per policy: fill rate, stock-out rate, average days of cover, total cost
-- [ ] Results reproduce with fixed seeds; assumptions listed in `reports/replenishment.md`
-- [ ] Sensitivity table shows when the smart policy stops winning (honest limits)
+- [x] KPIs per policy: fill rate, stock-out rate, average days of cover, total cost
+- [x] Results reproduce with fixed seeds; assumptions listed in `reports/replenishment.md`
+- [x] Sensitivity table shows when the smart policy stops winning (honest limits)
 **Verification:** `pytest tests/test_policy.py` (hand-checked 3-day example) · report review
 **Dependencies:** 5, 7 · **Files:** `src/retailsense/decision/policy.py`, `src/retailsense/decision/simulate.py`, `tests/test_policy.py`, `reports/replenishment.md` · **Scope:** Medium–Large (split if it grows)
 
 ### Task 10: Inventory KPIs and ABC/XYZ segments
+**Finding from Task 9:** on assumed costs (lead time 2, stock-out/holding 10) the forecast rule (k=1) costs 33% less than the best naive buffer; it loses at cost ratios 1 and 100 with k fixed, and the gain shrinks to 2% at lead time 7. Weighted by units, so big sellers dominate.
 **In simple words:** group products by importance and by how steady their sales are.
 **Description:** ABC by share of **units** sold (no prices in this data), XYZ by variability (coefficient of variation of weekly
 sales); forecast accuracy and policy results per segment.
