@@ -33,6 +33,12 @@ Limits: forecasts cover only the 16 days after the data ends; there is no login,
 computer only. `forecast` and its reasons come from the champion model; `p10`/`p50`/`p90` come from separate
 range models, so `forecast` can occasionally fall just outside the range (0.3% of 2,400 sampled days).
 
+## Checks
+- **Data gate:** `python -m retailsense.data.prepare` (the first `dvc repro` step) stops on wrong columns,
+  missing or negative values, duplicate rows, unknown stores or wrong forecast dates.
+- **CI** (`.github/workflows/ci.yml`): lint, tests on made-up data, and a container smoke test with a
+  made-up model. It checks that the code works, not that the forecasts are accurate.
+
 ## Setup (Windows PowerShell)
 ```powershell
 python -m venv .venv

@@ -6,6 +6,9 @@ stages:
     cmd: python -m retailsense.data.prepare
     deps:
       - src/retailsense/data/prepare.py
+      - src/retailsense/data/gate.py
+      - src/retailsense/data/validate.py
+      - src/retailsense/features/build.py
       - data/raw/train.csv
       - data/raw/test.csv
       - data/raw/stores.csv
